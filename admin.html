@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Makam Leluhur</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="admin-page">
+  <header>
+    <h1>Admin</h1>
+    <a href="index.html" class="back-link">← Kembali ke peta</a>
+  </header>
+  <main>
+    <div class="admin-layout">
+      <div class="admin-section admin-form">
+        <h2>Tambah Data Leluhur</h2>
+
+        <div class="form-group">
+          <label for="nama">Nama <span style="color:var(--brown-700)">*</span></label>
+          <input type="text" id="nama" placeholder="Nama leluhur" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="marga">Marga / Klan</label>
+            <input type="text" id="marga" placeholder="Contoh: Siregar" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lahir">Tahun Lahir</label>
+            <input type="text" id="lahir" placeholder="1800" />
+          </div>
+          <div class="form-group">
+            <label for="wafat">Tahun Wafat</label>
+            <input type="text" id="wafat" placeholder="1875" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gmapsLink">Link Google Maps <span style="color:var(--brown-700)">*</span></label>
+          <input type="url" id="gmapsLink" placeholder="https://www.google.com/maps/place/.../@-6.9147,107.6098,17z" />
+          <div class="form-hint">Paste link dari Google Maps (bukan shortlink goo.gl)</div>
+          <div class="gmaps-result" id="gmapsResult"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lat">Latitude</label>
+            <input type="text" id="lat" placeholder="-6.914700" />
+          </div>
+          <div class="form-group">
+            <label for="lng">Longitude</label>
+            <input type="text" id="lng" placeholder="107.609800" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="alamat">Alamat</label>
+          <input type="text" id="alamat" placeholder="TPU Cikutra, Bandung" />
+        </div>
+
+        <div class="form-group">
+          <label for="foto">URL Foto</label>
+          <input type="url" id="foto" placeholder="https://example.com/foto.jpg (opsional)" />
+        </div>
+
+        <div class="form-group">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" placeholder="Riwayat singkat leluhur..."></textarea>
+        </div>
+
+        <div id="previewMap"></div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btnGenerate">Generate JSON</button>
+          <button class="btn btn-secondary" id="btnCopy">📋 Copy JSON</button>
+          <button class="btn btn-secondary" id="btnClear">Reset</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h2>Output JSON</h2>
+        <p style="font-size:0.85rem;color:var(--brown-400);margin-bottom:8px;">
+          Copy JSON ini, lalu tempel di file <code>data/makam.json</code> di repo GitHub.
+        </p>
+        <textarea class="json-output" id="jsonOutput" placeholder='{ "id": "l1", "nama": "...", ... }' readonly></textarea>
+        <a class="github-link" href="https://github.com/bagasawap111/makam-leluhur/edit/main/data/makam.json" target="_blank">
+          ✏️ Edit data/makam.json di GitHub
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makam Leluhur</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Makam Leluhur</h1>
+    <button id="menuToggle">☰</button>
+  </header>
+  <main>
+    <aside>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Cari leluhur..." />
+        <select id="filterMarga">
+          <option value="">Semua Marga</option>
+        </select>
+      </div>
+      <div id="listContainer">
+        <div class="empty">Belum ada data leluhur.</div>
+      </div>
+      <div class="counter" id="counter">0 leluhur</div>
+    </aside>
+    <div id="map"></div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
